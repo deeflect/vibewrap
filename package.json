@@ -7,7 +7,7 @@
   "homepage": "https://vibewrap.deeflect.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/deeflect/vibewrap.git"
+    "url": "git+https://github.com/deeflect/vibewrap.git"
   },
   "bugs": {
     "url": "https://github.com/deeflect/vibewrap/issues"
@@ -23,7 +23,7 @@
     "local-first"
   ],
   "bin": {
-    "vibewrap": "./dist/cli.js"
+    "vibewrap": "dist/cli.js"
   },
   "files": [
     "dist",
