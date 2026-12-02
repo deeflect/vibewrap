@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Not found · vibewrap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0C10'/%3E%3Crect x='13' y='7' width='6' height='18' fill='%23C8F04A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0B0C10;color:#EEF0F5;font-family:Geist,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100%;display:flex;flex-direction:column;justify-content:center;width:720px;max-width:calc(100% - 40px);margin:0 auto}
+h1{margin:0;font-size:40px;line-height:44px;font-weight:500;letter-spacing:-0.02em}
+h1 i{display:inline-block;width:12px;height:30px;margin-left:8px;vertical-align:-4px;background:#C8F04A}
+p{margin:16px 0 0;font-size:17px;line-height:26px;color:#A3A9B8}
+code{font-family:'Geist Mono',ui-monospace,Menlo,monospace;color:#7A8296}
+a{color:#EEF0F5;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(163,169,184,.5);transition:text-decoration-color .14s ease-out;border-radius:2px}
+a:focus-visible{outline:2px solid #C8F04A;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-color:currentColor}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Nothing wrapped here<i aria-hidden="true"></i></h1>
+  <p><code>404</code> · <a href="/vibewrap/" id="home">Back to vibewrap</a></p>
+</main>
+<script>
+// 404 is served at any depth, so pick the right home for github.io/vibewrap/ vs a root custom domain.
+document.getElementById('home').href = location.hostname.endsWith('github.io') ? '/vibewrap/' : '/';
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+dist/
+out-real/
+vibewrap-20*/
+.env
+.env.*
+*.log
+*.mp4
+!site/reel.mp4
+*.webm
+*.wav
+*.mov
+BRIEF.md
+COMPARISONS.md

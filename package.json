@@ -1,0 +1,49 @@
+{
+  "name": "vibewrap",
+  "version": "0.1.0",
+  "description": "100% local, offline Spotify Wrapped for 2026 vibecoders. Scans local AI coding logs, shell history, and git repos to build an interactive story, PNG share cards, and local MP4/WebM reel.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://vibewrap.deeflect.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deeflect/vibewrap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/deeflect/vibewrap/issues"
+  },
+  "keywords": [
+    "vibecoding",
+    "wrapped",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "cli",
+    "local-first"
+  ],
+  "bin": {
+    "vibewrap": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "dev": "node --import tsx src/cli.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vibewrap",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    {
+      "pattern": "vibewrap.deeflect.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}

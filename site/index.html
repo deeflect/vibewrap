@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0C10">
+<title>vibewrap · Your AI usage, wrapped</title>
+<meta name="description" content="Runs locally and turns your agent history into a shareable story. Open source, offline, zero uploads. npx vibewrap">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://vibewrap.deeflect.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="vibewrap · Your AI usage, wrapped">
+<meta property="og:description" content="Runs locally and turns your agent history into a shareable story. npx vibewrap">
+<meta property="og:image" content="https://vibewrap.deeflect.com/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta property="og:url" content="https://vibewrap.deeflect.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@deeflectcom">
+<meta name="twitter:title" content="vibewrap · Your AI usage, wrapped">
+<meta name="twitter:description" content="Runs locally and turns your agent history into a shareable story. npx vibewrap">
+<meta name="twitter:image" content="https://vibewrap.deeflect.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9C13 3.5 7.5 5 10.5 9M16 9C19 3.5 24.5 5 21.5 9" stroke="currentColor" stroke-width="2"/><rect x="3" y="9" width="26" height="20" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 15H29" stroke="currentColor" stroke-width="2"/><rect x="13" y="8" width="6" height="22" fill="#C8F04A" stroke="none"/></symbol>
+    <symbol id="i-claude" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 12L21.6 12M14.1 13.2L18.1 15.5M13.2 14.1L16.8 20.3M12 14.4L12 19M10.8 14.1L7.2 20.3M9.9 13.2L5.9 15.5M9.6 12L2.4 12M9.9 10.8L5.9 8.5M10.8 9.9L7.2 3.7M12 9.6L12 5M13.2 9.9L16.8 3.7M14.1 10.8L18.1 8.5" stroke="currentColor" stroke-width="2.1"/></symbol>
+    <symbol id="i-codex" viewBox="0 0 24 24" fill="none"><g stroke="currentColor" stroke-width="1.5"><rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8"/><rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8" transform="rotate(60 12 12)"/><rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8" transform="rotate(120 12 12)"/><rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8" transform="rotate(180 12 12)"/><rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8" transform="rotate(240 12 12)"/><rect x="9.2" y="2.6" width="5.6" height="11" rx="2.8" transform="rotate(300 12 12)"/></g></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12L20.2 7.3V16.7L12 21.5Z" fill="currentColor" fill-opacity="0.9"/><path d="M12 2.5L20.2 7.3V16.7L12 21.5L3.8 16.7V7.3Z" stroke="currentColor" stroke-width="1.75"/><path d="M3.8 7.3L12 12L20.2 7.3M12 12V21.5" stroke="currentColor" stroke-width="1.75"/></symbol>
+    <symbol id="i-opencode" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="1.5" stroke="currentColor" stroke-width="1.75"/><rect x="8" y="11" width="8" height="6" fill="currentColor"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none"><path d="M12 2.5C12.6 7.6 16.4 11.4 21.5 12C16.4 12.6 12.6 16.4 12 21.5C11.4 16.4 7.6 12.6 2.5 12C7.6 11.4 11.4 7.6 12 2.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-copilot" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V12.2C4 7.8 7.6 5 12 5S20 7.8 20 12.2V14C20 17.8 16.4 20 12 20S4 17.8 4 14Z" stroke="currentColor" stroke-width="1.75"/><rect x="5.6" y="9" width="5.6" height="4.6" rx="2" stroke="currentColor" stroke-width="1.75"/><rect x="12.8" y="9" width="5.6" height="4.6" rx="2" stroke="currentColor" stroke-width="1.75"/><path d="M10 16V17.6M14 16V17.6" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-windsurf" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16C5.5 16 6.5 9 10 9S13.5 16 17 16C19 16 20.5 14.6 21.5 13" stroke="currentColor" stroke-width="1.75"/><path d="M2.5 11C5 11 6 5.5 9 5.5" stroke="currentColor" stroke-width="1.75"/><path d="M2.5 20H21.5" stroke="currentColor" stroke-width="1.75"/></symbol>
+    <symbol id="i-cline" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="12" rx="3.5" stroke="currentColor" stroke-width="1.75"/><path d="M12 8V4.5" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="3.6" r="1.2" fill="currentColor"/><path d="M9.3 12.6V15M14.7 12.6V15" stroke="currentColor" stroke-width="2"/><path d="M2.5 13V15.5M21.5 13V15.5" stroke="currentColor" stroke-width="1.75"/></symbol>
+    <symbol id="i-aider" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5L9 5L14.5 20.5M5.6 15H12.4" stroke="currentColor" stroke-width="1.75"/><path d="M18.5 4V10M15.5 7H21.5" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-zed" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.75"/><path d="M7.5 8H16.5L7.5 16H16.5" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-shell" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" stroke="currentColor" stroke-width="1.75"/><path d="M6.5 9.5L9.5 12L6.5 14.5" stroke="currentColor" stroke-width="1.75"/><path d="M12 15H17" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap topbar">
+  <a class="logo" href="./" aria-label="vibewrap home"><svg width="24" height="24" color="#EEF0F5" aria-hidden="true"><use href="#mark"/></svg><span>vibewrap</span></a>
+  <a class="iconlink" href="https://github.com/deeflect/vibewrap" aria-label="vibewrap on GitHub" title="GitHub"><svg width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg></a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Your AI usage, wrapped<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lede">Runs locally and turns your agent history into a shareable story.</p>
+    <div class="actions">
+      <div class="cmd">
+        <code><span>$ </span>npx vibewrap</code>
+        <button class="copy" type="button" data-copy="npx vibewrap" aria-label="Copy npx vibewrap" title="Copy">
+          <svg class="i-copy" width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>
+          <svg class="i-check" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+      </div>
+      <a class="demo" href="./demo/" target="_blank" rel="noopener">Try live demo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+    <p class="trust">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>Open source, offline, zero uploads<span class="alt"> · <a href="./demo-everyday/" target="_blank" rel="noopener">everyday demo</a></span></span>
+    </p>
+  </section>
+
+  <section class="wrap preview" aria-label="What you get">
+    <div class="stage">
+      <div class="panel" id="p-card" role="tabpanel" aria-labelledby="t-card">
+        <article class="card" aria-label="Demo share card">
+          <div class="row">
+            <span class="brandsm"><svg width="18" height="18" color="#EEF0F5" aria-hidden="true"><use href="#mark"/></svg>vibewrap</span>
+            <span class="meta">2026</span>
+          </div>
+          <div class="arch">
+            <svg class="emblem" viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="80" r="52" stroke="#EEF0F5" stroke-width="2"/><path d="M80 28V14M80 132V146M28 80H14M132 80H146" stroke="#A3A9B8" stroke-width="2"/><circle cx="80" cy="28" r="8" fill="#12151D" stroke="#EEF0F5" stroke-width="2"/><circle cx="125" cy="106" r="8" fill="#12151D" stroke="#EEF0F5" stroke-width="2"/><circle cx="35" cy="106" r="8" fill="#12151D" stroke="#EEF0F5" stroke-width="2"/><path d="M80 58V66M80 94V102M58 80H66M94 80H102" stroke="#C8F04A" stroke-width="2.5"/><text x="80" y="89" text-anchor="middle" font-family="Geist Mono, monospace" font-size="24" font-weight="600" fill="#C8F04A">#@!*</text></svg>
+            <span class="title">Swearing Agent Wrangler<i aria-hidden="true"></i></span>
+          </div>
+          <dl class="stats">
+            <div><dt>Hours</dt><dd>1,190</dd></div>
+            <div><dt>Tokens</dt><dd>118B</dd></div>
+            <div><dt>API value</dt><dd>$68k</dd></div>
+            <div><dt>Prompts</dt><dd>29,525</dd></div>
+          </dl>
+          <div class="row">
+            <span class="strip" style="color:#A3A9B8" aria-label="Claude Code, Codex, Cursor, Shell">
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-claude"/></svg>
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-codex"/></svg>
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-cursor"/></svg>
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-shell"/></svg>
+            </span>
+            <span class="meta">npx vibewrap</span>
+          </div>
+        </article>
+      </div>
+      <div class="panel" id="p-slides" role="tabpanel" aria-labelledby="t-slides" hidden>
+        <div class="slides">
+          <img src="./preview-slide-01.png" alt="Opener slide: the 2026 timeline" width="1080" height="1920" loading="lazy" decoding="async">
+          <img src="./preview-slide-05.png" alt="Rage slide: swears per session" width="1080" height="1920" loading="lazy" decoding="async">
+          <img src="./preview-slide-08.png" alt="Terminal slide: top shell commands" width="1080" height="1920" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="panel" id="p-reel" role="tabpanel" aria-labelledby="t-reel" hidden>
+        <div class="reel">
+          <div class="vframe">
+            <video id="reel" src="./reel.mp4" poster="./preview-slide-01.png" muted loop playsinline preload="none" width="1080" height="1920" aria-label="40 second demo reel"></video>
+            <button class="unmute" id="unmute" type="button" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="i-on" d="M11.5 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="i-off" d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>Sound off</span>
+            </button>
+          </div>
+          <div class="copytext">
+            <strong>A 40-second reel with its own soundtrack</strong>
+            <span>Exported locally via <code>--video</code>: 1080×1920, 30fps, with a synced synth score. Your browser and ffmpeg do the work.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Preview format">
+      <button class="tab" id="t-card" role="tab" aria-selected="true" aria-controls="p-card" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Share card</button>
+      <button class="tab" id="t-slides" role="tab" aria-selected="false" aria-controls="p-slides" type="button" tabindex="-1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h18"/><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 22h18"/></svg>Story slides</button>
+      <button class="tab" id="t-reel" role="tab" aria-selected="false" aria-controls="p-reel" type="button" tabindex="-1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="long">MP4 reel with sound</span><span class="short">MP4 reel</span></button>
+    </div>
+  </section>
+
+  <section class="wrap tools" aria-labelledby="works">
+    <h2 id="works">Works with</h2>
+    <ul class="grid">
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-claude"/></svg>Claude Code</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-codex"/></svg>Codex</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-cursor"/></svg>Cursor</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-opencode"/></svg>OpenCode</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-spark"/></svg>Antigravity</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-spark"/></svg>Gemini CLI</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-copilot"/></svg>Copilot</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-windsurf"/></svg>Windsurf</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-cline"/></svg>Cline</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-aider"/></svg>Aider</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-zed"/></svg>Zed</li>
+      <li><svg width="20" height="20" aria-hidden="true"><use href="#i-shell"/></svg>Shell and git</li>
+    </ul>
+  </section>
+
+  <ul class="wrap features">
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A8296" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg>Scans local AI tools, shell history, and git.</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A8296" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>Exports an interactive story with sound, PNG cards, and an MP4 or WebM reel.</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A8296" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg>Counts tokens, API list value, swears, archetypes, and active hours.</li>
+  </ul>
+
+  <section class="wrap term" aria-label="Terminal output">
+    <div class="term-tabs" role="tablist" aria-label="Command">
+      <button class="term-tab" id="tt-human" role="tab" aria-selected="true" aria-controls="to-human" type="button">npx vibewrap</button>
+      <button class="term-tab" id="tt-agent" role="tab" aria-selected="false" aria-controls="to-agent" type="button" tabindex="-1">npx vibewrap --agent</button>
+      <i class="term-ind" aria-hidden="true"></i>
+      <button class="copy" id="term-copy" type="button" data-copy="npx vibewrap" aria-label="Copy command" title="Copy">
+        <svg class="i-copy" width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>
+        <svg class="i-check" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>
+      </button>
+    </div>
+    <div class="term-out" id="to-human" role="tabpanel" aria-labelledby="tt-human">
+      <div class="fg"><span class="ps">$ </span>npx vibewrap</div>
+      <div class="fg gap"><span class="blk" aria-hidden="true"></span>vibewrap 2026</div>
+      <div class="mu">Reading on this device only. Nothing is uploaded.</div>
+      <div class="tr gap"><span>Claude Code</span><span>467</span><span>sessions</span></div>
+      <div class="tr"><span>Codex</span><span>4,288</span><span>sessions</span></div>
+      <div class="tr"><span>Cursor</span><span>1,558</span><span>chats</span></div>
+      <div class="tr"><span>Shell and git</span><span>1,078</span><span>commands</span></div>
+      <div class="fg gap">Swearing Agent Wrangler, 1,190 hrs<span class="long-only">, 118B tokens</span></div>
+      <div class="ok"><svg width="14" height="22" viewBox="0 0 14 22" fill="none" stroke="#C8F04A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11.5l3 3 7-7"/></svg><span>Story</span><span class="mu">./vibewrap-2026/<span class="long-only">vibewrap-2026.html</span></span></div>
+    </div>
+    <div class="term-out" id="to-agent" role="tabpanel" aria-labelledby="tt-agent" hidden>
+      <div class="fg"><span class="ps">$ </span>npx vibewrap --agent --png</div>
+<pre class="gap">{
+  "ok": true,
+  "offline": true,
+  "outputs": {
+    "htmlPath": <span class="fg">"./vibewrap-2026/vibewrap-2026.html"</span>,
+    "shareCardPngPath": <span class="fg">"./vibewrap-2026/vibewrap-2026-share.png"</span>
+  },
+  "summary": {
+    "archetype": <span class="fg">"Swearing Agent Wrangler"</span>,
+    "activeHours": <span class="fg">1190</span>,
+    "totalTokens": <span class="fg">118606592721</span>
+  }
+}</pre>
+      <div class="mu gap">No ANSI, no prompts. JSON your agent can read.</div>
+    </div>
+  </section>
+
+  <section class="wrap closer">
+    <p>Made for fun by Dee (<a href="https://x.com/deeflectcom" target="_blank" rel="noopener">@deeflectcom</a>). Run it locally and drop your card on X.</p>
+    <div class="links">
+      <a class="pill" href="https://github.com/deeflect/vibewrap" target="_blank" rel="noopener"><svg width="14" height="14" aria-hidden="true"><use href="#i-github"/></svg>Star on GitHub</a>
+      <a class="pill" href="https://x.com/deeflectcom" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span class="brandsm"><svg width="16" height="16" color="#A3A9B8" aria-hidden="true"><use href="#mark"/></svg>vibewrap</span>
+  <span class="meta-links">
+    <span>MIT</span>
+    <a class="mono" href="https://github.com/deeflect/vibewrap">github.com/deeflect/vibewrap</a>
+    <span>100% offline</span>
+  </span>
+</footer>
+<script src="./app.js" defer></script>
+</body>
+</html>
