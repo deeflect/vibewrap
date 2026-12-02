@@ -1,74 +1,64 @@
 # vibewrap
 
-**Your AI usage, wrapped.**
+vibewrap turns your local AI coding logs into a shareable story.
 
-`vibewrap` is an open-source MIT CLI tool made for fun that scans your local 2026 AI coding agent logs — Claude Code, Codex, Cursor, OpenCode, Antigravity, Gemini CLI, Copilot, Cline, Windsurf, Aider, Zed, shell history, and git — **100% offline**. It calculates active hours, token scale, local API list-value estimates, swears versus pleases, agent name-calling, and archetypes, then outputs an interactive story with synced sound, PNG share cards, and a local MP4/WebM reel.
-
-**[vibewrap.deeflect.com — Live site & interactive demo →](https://vibewrap.deeflect.com)**
+Run `npx vibewrap` in your terminal. It is 100% local and offline: read-only SQLite and file scans, nothing leaves your machine, and raw prompt text is analyzed in memory and never written to output. It scans 15 local sources across macOS, Linux, and Windows — Claude Code, Codex CLI, Cursor, OpenCode, Antigravity, Gemini CLI, T3 Code (deduped), Cline, Roo Code, Kilo Code, GitHub Copilot Chat, Windsurf, Aider, Zed, Pi, plus shell history (`zsh`, `bash`, `fish`, PowerShell) and local git repos. It works whether you live in one editor for 50 hours or run 6 agents all year; the slides adapt to whatever logs exist on your PC.
 
 <p align="center">
-  <img src="docs/assets/share-card.png" alt="vibewrap 2026 share card" width="760" />
+  <a href="https://vibewrap.deeflect.com">
+    <img src="docs/assets/share-card.png" alt="vibewrap 2026 share card" width="760" />
+  </a>
 </p>
 
-## Run it
+## Live demos
+
+- **Main site:** [vibewrap.deeflect.com](https://vibewrap.deeflect.com)
+- **Heavy multi-agent story demo:** [vibewrap.deeflect.com/demo](https://vibewrap.deeflect.com/demo/)
+- **Everyday Cursor + Claude Code demo:** [vibewrap.deeflect.com/demo-everyday](https://vibewrap.deeflect.com/demo-everyday/)
+- **Sample 1080×1920 MP4 reel (with synced stereo synth):** [vibewrap.deeflect.com/reel.mp4](https://vibewrap.deeflect.com/reel.mp4)
+
+<p align="center">
+  <img src="docs/assets/slide-opener.png" alt="Opener slide" width="185" />
+  <img src="docs/assets/slide-roster.png" alt="AI roster slide" width="185" />
+  <img src="docs/assets/slide-rage.png" alt="Rage and name-calling slide" width="185" />
+  <img src="docs/assets/slide-terminal.png" alt="Terminal roast slide" width="185" />
+</p>
+
+## Usage
 
 ```bash
 npx vibewrap
 ```
 
-No sign-up, no API keys, no uploads. Everything runs read-only on your machine and opens a standalone HTML story in your browser.
-
-### Common options
+Output is a standalone interactive HTML story with a synced Web Audio synth beat, kinetic transitions, one-click Copy PNG, and Share on X. You also get a 2400×1350 X share card and 1080×1920 slide PNGs with `--png`, plus a 1080×1920 30fps MP4 or WebM reel with stereo audio with `--video` using local Chrome and `ffmpeg`.
 
 ```bash
-# Export the 2400x1350 X share card + all 1080x1920 slide PNGs locally
+# Export 2400x1350 X share card + 1080x1920 slide PNGs
 npx vibewrap --png
 
-# Render a 1080x1920 30fps MP4 or WebM reel with synced soundtrack (uses local Chrome + ffmpeg)
+# Render a 1080x1920 30fps MP4 or WebM reel with stereo audio
 npx vibewrap --png --video
 npx vibewrap --video --format webm
 
-# Agent / script mode: non-interactive, zero ANSI, structured JSON output
-npx vibewrap --agent --png --out ./out
+# Agent mode: zero ANSI, zero prompts, structured JSON
+npx vibewrap --agent --png --out ./vibewrap-2026
 
-# Optional monthly AI subscription total (USD) to calculate list-rate ROI
+# Optional monthly AI subscription total (USD) to compute list-rate ROI
 npx vibewrap --monthly-spend 400
 
-# Anonymize repository names (Project A, Project B, ...)
+# Anonymize repo names (Project A, Project B, ...)
 npx vibewrap --redact-projects
 
-# Preview with sample data without scanning your machine
+# Try without scanning your machine
 npx vibewrap --demo
 npx vibewrap --demo-everyday
 ```
 
-<p align="center">
-  <img src="docs/assets/slide-opener.png" alt="Opener slide" width="240" />
-  <img src="docs/assets/slide-rage.png" alt="Rage and name-calling slide" width="240" />
-  <img src="docs/assets/slide-terminal.png" alt="Terminal roast slide" width="240" />
-</p>
-
-## What it scans (locally, read-only)
-
-Works across macOS, Linux, and Windows. Only detected tools appear in your wrap, and slides adapt cleanly whether you use one editor or six.
-
-| Source | Local path(s) read | Extracted signals |
-| --- | --- | --- |
-| **Claude Code** | `~/.claude/stats-cache.json`, `history.jsonl`, `projects/**/*.jsonl` | Prompts, models, tokens (in/out/cache), tool calls, longest session |
-| **Codex CLI** | `~/.codex/history.jsonl`, `state_*.sqlite`, `sessions/**/*.jsonl` | Prompts, threads, tokens, subagent spawn edges |
-| **Cursor** | `Cursor/User/globalStorage/state.vscdb`, `~/.cursor/ai-tracking/` | Composer sessions, timestamps, AI vs human line % per commit |
-| **OpenCode** | `~/.local/share/opencode/opencode.db` | Sessions, exact logged USD cost, tokens (incl. reasoning & cache), models |
-| **Antigravity & Gemini CLI** | `~/.gemini/**/transcript.jsonl`, `~/.gemini/tmp/*/chats/*.json` | Models, tokens, tool calls, prompts |
-| **T3 Code** | `~/.t3/userdata/statev2.sqlite` | Cross-provider transfers & subagents (provider sessions deduplicated) |
-| **Cline / Roo / Kilo Code** | VS Code `globalStorage/*/tasks/` | Conversations, models, token/cost logs |
-| **GitHub Copilot Chat** | VS Code `workspaceStorage/*/chatSessions/` | Chat sessions & prompts |
-| **Windsurf, Aider, Zed, Pi** | `~/.codeium/windsurf`, `.aider.chat.history.md`, Zed db, `~/.pi` | Sessions, prompts, timestamps |
-| **Shell history (fallback)** | `.zsh_history`, `.bash_history`, `fish_history`, PowerShell | Top commands, agent launches vs `git`, `sudo`, `--force` |
-| **Git repos (fallback)** | Local repos discovered from project paths / `--git-dir` | Commits, lines added/deleted, languages, commit-message roast |
+API list value is estimated offline from published 2026 per-model rates, with opt-in `--monthly-spend` for ROI and no guessing about your plan.
 
 ## Agent mode (`--agent`)
 
-Coding agents (Claude Code, Codex, Cursor, OpenCode, Antigravity) can invoke `vibewrap` without TUI prompts or ANSI codes:
+`--agent` mode is built for coding agents: zero ANSI, zero interactive prompts, structured JSON on stdout.
 
 ```bash
 npx vibewrap --agent --png --out ./vibewrap-2026
@@ -98,12 +88,27 @@ npx vibewrap --agent --png --out ./vibewrap-2026
 }
 ```
 
-## Privacy & offline guarantee
+## What it scans
 
-- **100% offline.** Zero telemetry, zero analytics, zero outbound requests during scanning or export.
-- **Read-only.** Opens SQLite databases with `mode=ro&immutable=1` so running editors are never locked or modified.
-- **No raw prompts exported.** Prompt text is scanned in memory for aggregate counts and immediately discarded. Only aggregate totals, matched single words, and repo basenames (`--redact-projects` strips those too) appear in the output.
-- **Honest cost estimates.** Dollar totals are labeled as *estimated API list value* computed offline from published per-model rates (plus exact recorded costs where tools log them). Subscription ROI is opt-in via `--monthly-spend`.
+| Source | Local paths read (read-only) | Signals |
+| --- | --- | --- |
+| **Claude Code** | `~/.claude/stats-cache.json`, `history.jsonl`, `projects/**/*.jsonl` | Prompts, models, tokens (in/out/cache), tool calls, longest session |
+| **Codex CLI** | `~/.codex/history.jsonl`, `state_*.sqlite`, `sessions/**/*.jsonl` | Prompts, threads, tokens, subagent spawns |
+| **Cursor** | `Cursor/User/globalStorage/state.vscdb`, `~/.cursor/ai-tracking/` | Composer sessions, timestamps, AI vs human line share |
+| **OpenCode** | `~/.local/share/opencode/opencode.db` | Sessions, recorded USD cost, tokens (incl. reasoning/cache), models |
+| **Antigravity & Gemini CLI** | `~/.gemini/**/transcript.jsonl`, `~/.gemini/tmp/*/chats/*.json` | Models, tokens, tool calls, prompts |
+| **T3 Code** | `~/.t3/userdata/statev2.sqlite` | Context transfers & subagents (provider sessions excluded) |
+| **Cline / Roo / Kilo Code** | VS Code `globalStorage/*/tasks/` | Conversations, models, token/cost logs |
+| **GitHub Copilot Chat** | VS Code `workspaceStorage/*/chatSessions/` | Chat sessions & prompts |
+| **Windsurf, Aider, Zed, Pi** | `~/.codeium/windsurf`, `.aider.chat.history.md`, Zed db, `~/.pi` | Sessions, prompts, timestamps |
+| **Shell history** | `.zsh_history`, `.bash_history`, `fish_history`, PowerShell | Top commands, agent launches vs `git`, `sudo`, `--force` |
+| **Git repos** | Local repos from project paths or `--git-dir` | Commits, lines added/deleted, languages, commit-message fallback |
+
+## Privacy
+
+- 100% offline. No telemetry, no analytics, no outbound requests during scanning or export.
+- Read-only SQLite (`mode=ro&immutable=1`) so open editors never lock or mutate.
+- Raw prompt text stays in memory during analysis and is never written to JSON, HTML, PNG, or video. Use `--redact-projects` to hide repo names too.
 
 ## Development
 
@@ -117,6 +122,6 @@ node dist/cli.js --demo
 
 ---
 
-Made for fun by [Dee (@deeflectcom)](https://x.com/deeflectcom). Star the repo if your rage ratio made you laugh, or drop your share card on X.
+Made for fun by [Dee (@deeflectcom)](https://x.com/deeflectcom). Star it if your rage ratio made you laugh, or drop your card on X.
 
-MIT License · [LICENSE](LICENSE)
+MIT · [LICENSE](LICENSE)
